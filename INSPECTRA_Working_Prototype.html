@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSPECTRA | Smart Welfare Inspection System</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--cyan:#e8f4fc;--bg:#f3f7fb;--ink:#203247;--muted:#66788a;--line:#dce5ee;--green:#16845b;--red:#c43d4b;--orange:#c17b19}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(110deg,#102a43,#1769aa);color:white;padding:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:25px;font-weight:800;letter-spacing:2px}.tag{font-size:12px;color:#d7eafa;margin-top:5px}.user{font-size:13px;background:#ffffff20;padding:10px 14px;border-radius:20px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 76px)}
+aside{background:#fff;border-right:1px solid var(--line);padding:22px 14px}
+aside h3{font-size:11px;color:#8a9aaa;letter-spacing:1.4px;padding:0 12px}
+nav button{width:100%;border:0;background:transparent;text-align:left;padding:13px 12px;border-radius:9px;margin:3px 0;color:#40566b;font-size:14px;cursor:pointer}
+nav button:hover,nav button.active{background:#e8f4fc;color:#125b94;font-weight:bold}
+main{padding:28px;max-width:1250px;width:100%;margin:auto}
+.page{display:none}.page.active{display:block}
+h1{font-size:25px;margin:0 0 7px;color:var(--navy)}.sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 3px 12px #17324d08}
+.stat{font-size:12px;color:var(--muted)}.number{font-size:28px;font-weight:750;margin-top:9px;color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:18px}
+.panel h2{font-size:17px;margin:0 0 16px;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8e3;border-radius:8px;font-size:14px;background:white;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+button.primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 17px;font-weight:bold;cursor:pointer;margin-top:13px}
+button.primary:hover{background:#10578f}button.secondary{background:#eaf2f8;color:#145b91;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+.result{margin-top:14px;padding:12px;border-radius:8px;background:#f0f5f9;font-size:14px;line-height:1.6;white-space:pre-line}
+.good{color:var(--green);font-weight:bold}.bad{color:var(--red);font-weight:bold}.warn{color:var(--orange);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f5f8fb;color:#52677b}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;background:#eaf2f8;color:#245b84}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.step{background:#f1f7fb;border-radius:9px;padding:13px;text-align:center;font-size:12px;font-weight:bold;color:#245b84}
+.preview{max-width:220px;max-height:160px;display:block;margin-top:12px;border-radius:8px}
+footer{text-align:center;color:#8292a1;font-size:12px;padding:18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:10px}nav{display:flex;overflow:auto}nav button{min-width:155px}.grid{grid-template-columns:1fr 1fr}main{padding:18px}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}header{padding:16px}.user{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">INSPECTRA</div><div class="tag">SMART REAL-TIME WELFARE INSPECTION SYSTEM</div></div>
+ <div class="user">● Inspector Demo Account</div>
+</header>
+<div class="layout">
+<aside>
+ <h3>MAIN MENU</h3>
+ <nav>
+  <button class="active" data-page="overview">▦ System Overview</button>
+  <button data-page="inspection">✓ Smart Inspection</button>
+  <button data-page="ai">▧ AI Image Analysis</button>
+  <button data-page="iot">⌁ IoT Monitoring</button>
+  <button data-page="alerts">⚑ Alerts & Escalation</button>
+  <button data-page="history">◷ History & Trends</button>
+ </nav>
+</aside>
+<main>
+<section id="overview" class="page active">
+ <h1>System Overview</h1><div class="sub">Welcome to INSPECTRA. Monitor welfare institution inspections from one dashboard.</div>
+ <div class="grid">
+  <div class="card"><div class="stat">TOTAL MODULES</div><div class="number">06</div><span class="pill">Project modules</span></div>
+  <div class="card"><div class="stat">SAMPLE INSPECTIONS</div><div class="number" id="totalCount">03</div><span class="pill">Demo records</span></div>
+  <div class="card"><div class="stat">OPEN ALERTS</div><div class="number" id="alertCount">01</div><span class="pill">Demo status</span></div>
+ </div>
+ <div class="panel"><h2>Integrated System Workflow</h2><div class="steps"><div class="step">1. Login</div><div class="step">2. Inspection</div><div class="step">3. AI / IoT Review</div><div class="step">4. Alerts</div><div class="step">5. History</div></div>
+ <p class="sub" style="margin:17px 0 0">Inspection data flows from the field to the officer, and history feeds the next inspection.</p></div>
+ <div class="panel"><h2>Project Information</h2><p><b>Project:</b> INSPECTRA – Smart Real-Time Welfare Inspection System</p><p><b>Purpose:</b> Digitise inspections in schools and hostels using checklists, evidence, AI-assisted review, IoT monitoring and alerts.</p><p><b>Team:</b> Jayapriya J · Hariharan · Jeevadharshini</p></div>
+</section>
+
+<section id="inspection" class="page">
+ <h1>Smart Mobile Inspection</h1><div class="sub">Record checklist status, remarks and inspection evidence.</div>
+ <div class="panel">
+  <h2>Inspection Form</h2>
+  <label>Institution Name</label><input id="institution" placeholder="Example: Government Higher Secondary School">
+  <label>Inspection Item</label><select id="item"><option>Drinking water facility</option><option>Classroom condition</option><option>Toilet cleanliness</option><option>Electrical safety</option><option>Hostel facility</option></select>
+  <label>Status</label><select id="status"><option>Satisfactory</option><option>Needs Improvement</option><option>Not Satisfactory</option></select>
+  <label>Remarks</label><textarea id="remarks" placeholder="Enter inspection remarks"></textarea>
+  <button class="primary" onclick="submitInspection()">Submit Inspection</button><div id="inspectionResult" class="result">Your submission result will appear here.</div>
+ </div>
+</section>
+
+<section id="ai" class="page">
+ <h1>AI-Based Image Analysis</h1><div class="sub">Upload an inspection image and review a sample AI observation.</div>
+ <div class="panel">
+  <h2>Image Upload</h2><label>Choose Inspection Image</label><input id="imageFile" type="file" accept="image/*" onchange="previewImage()">
+  <img id="imagePreview" class="preview" alt="Image preview" style="display:none">
+  <button class="primary" onclick="analyseImage()">Analyse Image</button><div id="aiResult" class="result">Upload an image to begin the demo.</div>
+  <div id="reviewArea" style="display:none"><label>Reviewer Decision</label><select id="decision"><option>Accept</option><option>Reject</option></select><button class="primary" onclick="saveAI()">Save Reviewed Result</button></div>
+ </div>
+ <p class="sub">Note: The displayed observation is a sample simulation, not a real AI diagnosis.</p>
+</section>
+
+<section id="iot" class="page">
+ <h1>IoT Condition Monitoring</h1><div class="sub">Enter sample sensor readings and compare them with demo limits.</div>
+ <div class="panel"><h2>Sensor Readings</h2>
+  <label>Vibration (mm/s) — demo limit: 5</label><input id="vibration" type="number" value="3" min="0">
+  <label>Temperature (°C) — demo limit: 45</label><input id="temperature" type="number" value="30" min="0">
+  <label>Humidity (%) — demo limit: 85</label><input id="humidity" type="number" value="60" min="0" max="100">
+  <button class="primary" onclick="checkSensors()">Check Readings</button><div id="iotResult" class="result">Enter values and click Check Readings.</div>
+ </div><p class="sub">Note: These are sample values and demonstration thresholds, not certified safety limits or live sensor readings.</p>
+</section>
+
+<section id="alerts" class="page">
+ <h1>Smart Alerts & Escalation</h1><div class="sub">Create a sample alert and check its acknowledgement timeline.</div>
+ <div class="panel"><h2>Create Alert</h2>
+  <label>Issue Description</label><input id="issue" value="Wall crack">
+  <label>Severity</label><select id="severity"><option>Low</option><option>High</option><option>Critical</option></select>
+  <label>Hours Since Alert Sent</label><input id="hours" type="number" value="0" min="0">
+  <button class="primary" onclick="raiseAlert()">Raise Alert</button><div id="alertResult" class="result">Alert status will appear here.</div>
+ </div>
+</section>
+
+<section id="history" class="page">
+ <h1>Inspection History & Trends</h1><div class="sub">Filter sample inspection records by status.</div>
+ <div class="panel"><h2>Inspection Records</h2><label>Status Filter</label>
+ <select id="historyFilter" onchange="renderHistory()"><option>All</option><option>Satisfactory</option><option>Needs Improvement</option><option>Not Satisfactory</option></select>
+ <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Date</th><th>Institution</th><th>Item</th><th>Status</th></tr></thead><tbody id="historyRows"></tbody></table></div><div id="historyResult" class="result"></div></div>
+</section>
+<footer>INSPECTRA · Software Development Practices · Working HTML Prototype</footer>
+</main>
+</div>
+<script>
+const pages=document.querySelectorAll('.page');
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');pages.forEach(p=>p.classList.remove('active'));
+ document.getElementById(btn.dataset.page).classList.add('active');
+ if(btn.dataset.page==='history')renderHistory();
+}));
+let records=[
+ {date:'01-Oct-2026',institution:'School A',item:'Drinking water facility',status:'Satisfactory'},
+ {date:'15-Oct-2026',institution:'School A',item:'Classroom condition',status:'Needs Improvement'},
+ {date:'20-Oct-2026',institution:'Hostel B',item:'Toilet cleanliness',status:'Satisfactory'}
+];
+function updateCounts(){document.getElementById('totalCount').textContent=String(records.length).padStart(2,'0')}
+function submitInspection(){
+ const inst=document.getElementById('institution').value.trim(),status=document.getElementById('status').value,item=document.getElementById('item').value,remarks=document.getElementById('remarks').value.trim();
+ const out=document.getElementById('inspectionResult');
+ if(!inst){out.innerHTML='<span class="bad">Please enter the institution name.</span>';return}
+ if(status!=='Satisfactory'&&!remarks){out.innerHTML='<span class="warn">Please add remarks for this issue.</span>';return}
+ records.unshift({date:new Date().toLocaleDateString('en-GB'),institution:inst,item,status});
+ updateCounts();out.innerHTML='<span class="good">Inspection submitted successfully!</span><br>Institution: '+escapeHTML(inst)+'<br>Status: '+status+'<br>Demo record added to History.';
+}
+function previewImage(){
+ const f=document.getElementById('imageFile').files[0],img=document.getElementById('imagePreview');
+ if(!f){img.style.display='none';return}
+ if(!f.type.startsWith('image/')){document.getElementById('aiResult').textContent='Unsupported file. Please choose an image.';img.style.display='none';return}
+ img.src=URL.createObjectURL(f);img.style.display='block';
+}
+function analyseImage(){
+ const f=document.getElementById('imageFile').files[0],out=document.getElementById('aiResult');
+ if(!f||!f.type.startsWith('image/')){out.innerHTML='<span class="bad">Please upload a valid image.</span>';return}
+ const samples=['Possible surface crack','Possible water leakage','Possible surface damage'];
+ const result=samples[Math.floor(Math.random()*samples.length)];
+ out.innerHTML='<b>Sample AI suggestion:</b> '+result+'<br><span class="warn">Human reviewer verification required.</span>';
+ document.getElementById('reviewArea').style.display='block';
+}
+function saveAI(){document.getElementById('aiResult').innerHTML+='<br><span class="good">Reviewer decision saved: '+document.getElementById('decision').value+'</span>';document.getElementById('reviewArea').style.display='none'}
+function checkSensors(){
+ const v=Number(document.getElementById('vibration').value),t=Number(document.getElementById('temperature').value),h=Number(document.getElementById('humidity').value),out=document.getElementById('iotResult');
+ if([v,t,h].some(x=>!Number.isFinite(x))||v<0||t<0||h<0||h>100){out.innerHTML='<span class="bad">Invalid sensor reading. Check the entered values.</span>';return}
+ const abnormal=v>5||t>45||h>85;
+ out.innerHTML='<b>Status: </b><span class="'+(abnormal?'bad':'good')+'">'+(abnormal?'ABNORMAL — FLAGGED FOR REVIEW':'NORMAL')+'</span><br>Vibration: '+v+' mm/s<br>Temperature: '+t+' °C<br>Humidity: '+h+'%<br>Reading stored at: '+new Date().toLocaleTimeString();
+}
+function raiseAlert(){
+ const issue=document.getElementById('issue').value.trim(),sev=document.getElementById('severity').value,hrs=Number(document.getElementById('hours').value),out=document.getElementById('alertResult');
+ if(!issue||!Number.isFinite(hrs)||hrs<0){out.innerHTML='<span class="bad">Enter a valid issue and number of hours.</span>';return}
+ if(sev==='Low'){out.innerHTML='Issue: '+escapeHTML(issue)+'<br><span class="good">Logged on dashboard only.</span>';return}
+ let msg='Issue: '+escapeHTML(issue)+'<br>Alert sent to responsible officer.<br>Status: Waiting for response.';
+ if(hrs>24)msg+='<br><span class="bad">Overdue: escalated to the next authority (demo).</span>';
+ else msg+='<br><span class="warn">Due period: 24 hours (demo).</span>';
+ out.innerHTML=msg;document.getElementById('alertCount').textContent=hrs>24?'02':'01';
+}
+function renderHistory(){
+ const filter=document.getElementById('historyFilter').value,filtered=records.filter(r=>filter==='All'||r.status===filter),tbody=document.getElementById('historyRows');
+ tbody.innerHTML=filtered.map(r=>'<tr><td>'+escapeHTML(r.date)+'</td><td>'+escapeHTML(r.institution)+'</td><td>'+escapeHTML(r.item)+'</td><td>'+escapeHTML(r.status)+'</td></tr>').join('');
+ document.getElementById('historyResult').textContent=filtered.length?filtered.length+' record(s) displayed.':'No records found.';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderHistory();updateCounts();
+</script>
+</body>
+</html>
